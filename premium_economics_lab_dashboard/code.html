@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Resource Economics Lab | EcoSync</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#00e479",
+            "on-background": "#dee1f7",
+            "on-tertiary": "#68000b",
+            "secondary-fixed-dim": "#98cbff",
+            "on-error": "#690005",
+            "on-tertiary-container": "#c01c27",
+            "surface-container-high": "#25293a",
+            "primary-fixed-dim": "#00e479",
+            "secondary-fixed": "#cfe5ff",
+            "on-tertiary-fixed-variant": "#930014",
+            "primary": "#f1ffef",
+            "outline": "#849585",
+            "tertiary": "#fffaf9",
+            "inverse-surface": "#dee1f7",
+            "on-surface": "#dee1f7",
+            "on-secondary": "#003354",
+            "tertiary-container": "#ffd5d1",
+            "surface-bright": "#343949",
+            "secondary": "#98cbff",
+            "tertiary-fixed": "#ffdad7",
+            "on-surface-variant": "#b9cbb9",
+            "primary-fixed": "#60ff99",
+            "surface-container-low": "#161b2b",
+            "primary-container": "#00ff88",
+            "outline-variant": "#3b4b3d",
+            "tertiary-fixed-dim": "#ffb3ae",
+            "background": "#0e1322",
+            "surface-variant": "#2f3445",
+            "inverse-on-surface": "#2b3040",
+            "error": "#ffb4ab",
+            "surface-container": "#1a1f2f",
+            "on-secondary-fixed-variant": "#004a77",
+            "on-primary": "#003919",
+            "on-tertiary-fixed": "#410004",
+            "surface-dim": "#0e1322",
+            "on-secondary-container": "#003558",
+            "surface-container-highest": "#2f3445",
+            "on-primary-fixed-variant": "#005228",
+            "on-error-container": "#ffdad6",
+            "on-primary-container": "#007139",
+            "surface": "#0e1322",
+            "error-container": "#93000a",
+            "secondary-container": "#00a2fd",
+            "on-secondary-fixed": "#001d33",
+            "inverse-primary": "#006d37",
+            "surface-container-lowest": "#090e1c",
+            "on-primary-fixed": "#00210c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "container-padding-mobile": "20px",
+            "unit": "8px",
+            "container-padding-desktop": "40px",
+            "gutter": "24px",
+            "card-gap": "24px"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "mono": ["JetBrains Mono", "monospace"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600"}],
+            "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+            "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "700"}],
+            "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+            "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "0.01em", "fontWeight": "500"}],
+            "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+            "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600"}],
+            "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #090e1c;
+      color: #dee1f7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: max(884px, 100dvh);
+    }
+
+    #luminous-engine-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -10;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, #0e1322 0%, #090e1c 100%);
+    }
+
+    .sweeping-glow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(0, 255, 136, 0.03) 0%, transparent 40%);
+      transition: --glow-x 10s ease, --glow-y 10s ease;
+      animation: sweep 20s infinite alternate ease-in-out;
+    }
+
+    @keyframes sweep {
+      0% { transform: translate(-5%, -5%) scale(1.1); }
+      100% { transform: translate(5%, 5%) scale(1.1); }
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 0.5px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
+    }
+
+    .ticker-container {
+      overflow: hidden;
+      white-space: nowrap;
+      background: rgba(0, 0, 0, 0.2);
+      border-bottom: 0.5px solid rgba(0, 228, 121, 0.1);
+    }
+
+    .ticker-content {
+      display: inline-block;
+      padding-left: 100%;
+      animation: ticker 30s linear infinite;
+    }
+
+    @keyframes ticker {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-100%, 0); }
+    }
+
+    .fiscal-ring {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .equilibrium-svg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .data-point {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .glow-switch {
+      width: 32px;
+      height: 16px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.1);
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .glow-switch.active {
+      background: rgba(0, 228, 121, 0.2);
+      box-shadow: 0 0 10px rgba(0, 228, 121, 0.3);
+    }
+
+    .glow-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: white;
+      transition: transform 0.3s ease;
+    }
+
+    .glow-switch.active::after {
+      transform: translateX(16px);
+      background: #00e479;
+      box-shadow: 0 0 8px #00e479;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+<!-- Luminous Engine Background -->
+<div id="luminous-engine-bg">
+<div class="sweeping-glow"></div>
+<canvas id="luminous-engine-canvas"></canvas>
+</div>
+<!-- Grid Arbitrage Ticker -->
+<div class="ticker-container fixed top-16 w-full h-8 flex items-center z-40 backdrop-blur-md">
+<div class="ticker-content font-mono text-[10px] tracking-wider uppercase flex gap-12 text-surface-tint">
+<span>Grid Arbitrage: <span class="text-white">Active</span></span>
+<span>Spot Price: <span class="text-white">$0.242/kWh</span> <span class="text-error">↑ 4.2%</span></span>
+<span>Market Load: <span class="text-white">82%</span></span>
+<span>DA Marginal Price: <span class="text-white">$42.10/MWh</span></span>
+<span>Carbon Intensity: <span class="text-white">214g CO2/kWh</span></span>
+<span>Solar Yield: <span class="text-white">Optimum</span></span>
+<span>Net Flow: <span class="text-white">-2.4kW (Export)</span></span>
+</div>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-surface/60 backdrop-blur-[30px] text-surface-tint border-b border-white/10 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] flex justify-between items-center px-container-padding-mobile md:px-container-padding-desktop h-16 z-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-surface-tint" data-icon="query_stats">query_stats</span>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">EcoSync <span class="text-[10px] font-mono font-normal opacity-50 ml-1">v4.0 Lab</span></h1>
+</div>
+<div class="flex items-center gap-4">
+<nav class="hidden md:flex gap-8">
+<a class="text-surface-tint font-label-md transition-colors hover:bg-white/5 px-3 py-1 rounded-full" href="#">Economics</a>
+<a class="text-on-surface-variant font-label-md transition-colors hover:bg-white/5 px-3 py-1 rounded-full" href="#">Yield Data</a>
+<a class="text-on-surface-variant font-label-md transition-colors hover:bg-white/5 px-3 py-1 rounded-full" href="#">Arbitrage</a>
+</nav>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-white/20">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBQNpsEhr46k2DZmyVOGOMesS86pcxazPtsMnn2pVtqR-7sWn35Dowwu0sjCDEN33MJmU2vrGftE7c6JzcpXfXd6nb_uRYsh2KPcMbmT2K6spSiMvHmIPKXPeQHyLGf9XSL4Y2hApRKlicWG08Wr-UbB3jzzH2sbXXeUcI8uqPjS45J3-tYjHT3tIbHp_YZMUmQ0OUsZufWp-1-AnC8DvOG3d1gBH7kr7ohdWwmrivDwgPBdg5Dq9_z-gnCMnvF5fhdo46npWNSXo"/>
+</div>
+</div>
+</header>
+<main class="flex-1 pt-32 pb-32 px-container-padding-mobile md:px-container-padding-desktop max-w-7xl mx-auto w-full">
+<!-- Economics Visualization -->
+<section class="flex flex-col items-center justify-center py-8 mb-8 relative">
+<div class="absolute -z-10 w-[500px] h-[500px] bg-surface-tint/5 blur-[120px] rounded-full top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+<div class="fiscal-ring mb-8">
+<!-- SVG Chart for Fiscal Equilibrium -->
+<svg class="equilibrium-svg" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="45" stroke="rgba(255,255,255,0.05)" stroke-width="2"></circle>
+<circle cx="50" cy="50" fill="none" r="45" stroke="#00e479" stroke-dasharray="210 283" stroke-linecap="round" stroke-width="3"></circle>
+<circle cx="50" cy="50" fill="none" r="38" stroke="rgba(152, 203, 255, 0.2)" stroke-dasharray="140 238" stroke-linecap="round" stroke-width="2"></circle>
+</svg>
+<div class="z-10 text-center">
+<span class="block font-mono text-[10px] text-surface-tint tracking-widest uppercase mb-1">Fiscal Equilibrium</span>
+<span class="block font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-white data-point">0.84</span>
+<span class="block font-mono text-[10px] text-on-surface-variant uppercase">Index Score</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl">
+<!-- Net Resource Value -->
+<div class="glass-card p-5 rounded-2xl border-white/5 flex flex-col items-center text-center">
+<span class="font-mono text-[10px] text-on-surface-variant uppercase tracking-widest mb-2">Net Resource Value</span>
+<span class="text-2xl font-bold text-white data-point">$142.60</span>
+<div class="mt-2 flex items-center gap-1 text-[10px] text-surface-tint font-mono">
+<span class="material-symbols-outlined text-[12px]" data-icon="trending_up">trending_up</span>
+<span>+12.4% vs L.W.</span>
+</div>
+</div>
+<!-- Efficiency ROI -->
+<div class="glass-card p-5 rounded-2xl border-white/5 flex flex-col items-center text-center">
+<span class="font-mono text-[10px] text-on-surface-variant uppercase tracking-widest mb-2">Efficiency ROI</span>
+<span class="text-2xl font-bold text-white data-point">21.4%</span>
+<div class="mt-2 flex items-center gap-1 text-[10px] text-secondary font-mono">
+<span class="material-symbols-outlined text-[12px]" data-icon="insights">insights</span>
+<span>Optimized Flow</span>
+</div>
+</div>
+<!-- Projected Fiscal Savings -->
+<div class="glass-card p-5 rounded-2xl border-white/5 flex flex-col items-center text-center">
+<span class="font-mono text-[10px] text-on-surface-variant uppercase tracking-widest mb-2">Projected Fiscal Savings</span>
+<span class="text-2xl font-bold text-white data-point">$318.00</span>
+<div class="mt-2 flex items-center gap-1 text-[10px] text-surface-tint font-mono">
+<span class="material-symbols-outlined text-[12px]" data-icon="calendar_today">calendar_today</span>
+<span>By End of Cycle</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Active Assets Section -->
+<section class="mb-12">
+<div class="flex justify-between items-center mb-6 px-1">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Resource Allocation</h2>
+<p class="font-mono text-[10px] text-on-surface-variant uppercase mt-1">Real-time load balancing</p>
+</div>
+<button class="text-surface-tint font-label-md hover:underline decoration-surface-tint/30 underline-offset-4">Full Audit</button>
+</div>
+<div class="flex gap-card-gap overflow-x-auto no-scrollbar pb-4 -mx-container-padding-mobile px-container-padding-mobile">
+<!-- HVAC -->
+<div class="glass-card min-w-[180px] p-6 rounded-2xl flex flex-col items-start gap-4 transition-all hover:bg-white/5 border-l-2 border-l-surface-tint">
+<div class="flex justify-between w-full">
+<div class="p-2 rounded-lg bg-white/5">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" data-icon="thermostat">thermostat</span>
+</div>
+<div class="glow-switch active"></div>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface mb-1">HVAC Optimal</h3>
+<p class="font-mono text-[10px] text-on-surface-variant uppercase tracking-wider">Demand: 1.2kW</p>
+</div>
+</div>
+<!-- EV Charger -->
+<div class="glass-card min-w-[180px] p-6 rounded-2xl flex flex-col items-start gap-4 transition-all hover:bg-white/5 border-l-2 border-l-secondary">
+<div class="flex justify-between w-full">
+<div class="p-2 rounded-lg bg-white/5">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" data-icon="ev_station">ev_station</span>
+</div>
+<div class="glow-switch active"></div>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface mb-1">EV V2G Node</h3>
+<p class="font-mono text-[10px] text-on-surface-variant uppercase tracking-wider">Storage: 42kWh</p>
+</div>
+</div>
+<!-- Solar Array -->
+<div class="glass-card min-w-[180px] p-6 rounded-2xl flex flex-col items-start gap-4 transition-all hover:bg-white/5 border-l-2 border-l-surface-tint">
+<div class="flex justify-between w-full">
+<div class="p-2 rounded-lg bg-white/5">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" data-icon="wb_sunny">wb_sunny</span>
+</div>
+<div class="glow-switch active"></div>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface mb-1">PV Matrix</h3>
+<p class="font-mono text-[10px] text-on-surface-variant uppercase tracking-wider">Yield: +4.8kW</p>
+</div>
+</div>
+<!-- Battery -->
+<div class="glass-card min-w-[180px] p-6 rounded-2xl flex flex-col items-start gap-4 transition-all hover:bg-white/5 border-l-2 border-l-error">
+<div class="flex justify-between w-full">
+<div class="p-2 rounded-lg bg-white/5">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" data-icon="battery_full">battery_full</span>
+</div>
+<div class="glow-switch"></div>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface mb-1">Storage Cells</h3>
+<p class="font-mono text-[10px] text-on-surface-variant uppercase tracking-wider">State: Idle</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Section: Laboratory Insights -->
+<section>
+<div class="relative overflow-hidden p-8 rounded-[32px] glass-card group border border-white/5">
+<div class="absolute -top-1/2 -right-1/4 w-[300px] h-[300px] bg-error-container/10 blur-[60px] rounded-full transition-transform group-hover:scale-125 duration-700"></div>
+<div class="absolute -bottom-1/2 -left-1/4 w-[300px] h-[300px] bg-surface-tint/5 blur-[60px] rounded-full transition-transform group-hover:scale-125 duration-700"></div>
+<div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-error" data-icon="crisis_alert">crisis_alert</span>
+<h2 class="font-headline-md text-headline-md-mobile md:text-headline-md text-on-surface">Arbitrage Opportunity</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
+              System detected a <span class="text-surface-tint font-mono">+$0.18</span> delta between current battery storage cost and spot market export price. Execute arbitrage protocol to capture value.
+            </p>
+</div>
+<button class="relative overflow-hidden px-8 py-4 rounded-full bg-surface-tint text-on-primary font-mono text-[12px] font-bold tracking-widest uppercase transition-all active:scale-95 shadow-[0_0_20px_rgba(0,228,121,0.2)] hover:shadow-[0_0_30px_rgba(0,228,121,0.4)]">
+<span class="relative z-10">Execute Trade</span>
+<div class="absolute inset-0 bg-white/20 -translate-x-full hover:translate-x-full transition-transform duration-500 linear skew-x-12"></div>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md rounded-full bg-surface-container/40 backdrop-blur-[25px] border border-white/10 shadow-[0_0_20px_rgba(0,0,0,0.4)] flex justify-around items-center py-2 px-4 z-50">
+<a class="flex items-center justify-center bg-surface-tint/20 text-surface-tint rounded-full p-3 shadow-[0_0_15px_rgba(0,228,121,0.2)] transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+</a>
+<a class="flex items-center justify-center text-on-surface-variant/70 p-3 hover:text-surface-tint transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+</a>
+<a class="flex items-center justify-center text-on-surface-variant/70 p-3 hover:text-surface-tint transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+</a>
+<a class="flex items-center justify-center text-on-surface-variant/70 p-3 hover:text-surface-tint transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+</a>
+</nav>
+<!-- FAB -->
+<button class="fixed bottom-24 right-6 md:bottom-12 md:right-12 w-14 h-14 rounded-2xl bg-surface-tint text-on-primary flex items-center justify-center shadow-[0_8px_32px_rgba(0,228,121,0.3)] transition-all hover:scale-110 active:scale-90 z-40">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+</button>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Subtle Luminous Engine Particle System
+      const canvas = document.getElementById('luminous-engine-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      const particleCount = 25; // Reduced for subtle background
+      const color = '#00e479';
+
+      const resize = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      };
+
+      class Particle {
+        constructor() {
+          this.init();
+        }
+        init() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.size = Math.random() * 1.5 + 0.5; // Smaller
+          this.speedX = (Math.random() - 0.5) * 0.2; // Slower
+          this.speedY = (Math.random() - 0.5) * 0.2; // Slower
+          this.opacity = Math.random() * 0.3; // More subtle
+          this.fadeSpeed = Math.random() * 0.002 + 0.001;
+        }
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+          this.opacity -= this.fadeSpeed;
+          
+          if (this.opacity <= 0 || this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+            this.init();
+            this.opacity = 0;
+          }
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.globalAlpha = this.opacity;
+          ctx.fillStyle = color;
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      const initParticles = () => {
+        particles = [];
+        for (let i = 0; i < particleCount; i++) {
+          particles.push(new Particle());
+        }
+      };
+
+      const animate = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.update();
+          p.draw();
+        });
+        requestAnimationFrame(animate);
+      };
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.addEventListener('resize', resize);
+        resize();
+        initParticles();
+        animate();
+      }
+
+      // Switch interaction
+      document.querySelectorAll('.glow-switch').forEach(sw => {
+        sw.addEventListener('click', function() {
+          this.classList.toggle('active');
+        });
+      });
+    });
+  </script>
+</body></html>

@@ -1,0 +1,11 @@
+{
+  "name": "ecosync-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EcoSync smart home dashboard — local static preview",
+  "scripts": {
+    "prepare": "node scripts/prepare-local.js",
+    "start": "npm run prepare && npx --yes serve . -l 3000",
+    "dev": "npm start"
+  }
+}

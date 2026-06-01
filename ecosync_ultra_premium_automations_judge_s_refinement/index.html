@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Routines | EcoSync Premium</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#00e479",
+                        "on-background": "#dee1f7",
+                        "on-tertiary": "#68000b",
+                        "secondary-fixed-dim": "#98cbff",
+                        "on-error": "#690005",
+                        "on-tertiary-container": "#c01c27",
+                        "surface-container-high": "#25293a",
+                        "primary-fixed-dim": "#00e479",
+                        "secondary-fixed": "#cfe5ff",
+                        "on-tertiary-fixed-variant": "#930014",
+                        "primary": "#f1ffef",
+                        "outline": "#849585",
+                        "tertiary": "#fffaf9",
+                        "inverse-surface": "#dee1f7",
+                        "on-surface": "#dee1f7",
+                        "on-secondary": "#003354",
+                        "tertiary-container": "#ffd5d1",
+                        "surface-bright": "#343949",
+                        "secondary": "#98cbff",
+                        "tertiary-fixed": "#ffdad7",
+                        "on-surface-variant": "#b9cbb9",
+                        "primary-fixed": "#60ff99",
+                        "surface-container-low": "#161b2b",
+                        "primary-container": "#00ff88",
+                        "outline-variant": "#3b4b3d",
+                        "tertiary-fixed-dim": "#ffb3ae",
+                        "background": "#050914",
+                        "surface-variant": "#2f3445",
+                        "inverse-on-surface": "#2b3040",
+                        "error": "#ffb4ab",
+                        "surface-container": "#1a1f2f",
+                        "on-secondary-fixed-variant": "#004a77",
+                        "on-primary": "#003919",
+                        "on-tertiary-fixed": "#410004",
+                        "surface-dim": "#0e1322",
+                        "on-secondary-container": "#003558",
+                        "surface-container-highest": "#2f3445",
+                        "on-primary-fixed-variant": "#005228",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#007139",
+                        "surface": "#0e1322",
+                        "error-container": "#93000a",
+                        "secondary-container": "#00a2fd",
+                        "on-secondary-fixed": "#001d33",
+                        "inverse-primary": "#006d37",
+                        "surface-container-lowest": "#090e1c",
+                        "on-primary-fixed": "#00210c"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+                        "label-sm": ["11px", {"lineHeight": "1.2", "letterSpacing": "0.15em", "fontWeight": "600"}],
+                        "display-lg": ["52px", {"lineHeight": "1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "headline-md": ["22px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["13px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+                        "body-md": ["15px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}]
+                    },
+                    "spacing": {
+                        "container-padding-mobile": "24px",
+                        "unit": "8px",
+                        "container-padding-desktop": "48px",
+                        "gutter": "32px",
+                        "card-gap": "20px"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #050914;
+            min-height: 100vh;
+            color: #dee1f7;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Quantum Flow Background */
+        #quantum-engine {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -10;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 0%, #0a1229 0%, #050914 100%);
+        }
+
+        .quantum-ribbon {
+            position: absolute;
+            filter: blur(100px);
+            opacity: 0.2;
+            mix-blend-mode: screen;
+            transition: transform 0.5s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+
+        /* High-Precision Glassmorphism */
+        .premium-glass {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(24px) saturate(160%);
+            -webkit-backdrop-filter: blur(24px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 
+                0 20px 50px -15px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+            position: relative;
+        }
+
+        .rim-light-active {
+            border-color: rgba(0, 228, 121, 0.3) !important;
+            box-shadow: 
+                0 0 40px rgba(0, 228, 121, 0.1),
+                inset 0 0 20px rgba(0, 228, 121, 0.05),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* Technical Glowing Grid Overlay */
+        .technical-grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(0, 228, 121, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 228, 121, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            mask-image: radial-gradient(circle at center, black, transparent 80%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .rim-light-active .technical-grid {
+            opacity: 1;
+        }
+
+        /* Entrance Animations */
+        @keyframes staggerIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-stagger > * {
+            animation: staggerIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .animate-stagger > *:nth-child(1) { animation-delay: 0.1s; }
+        .animate-stagger > *:nth-child(2) { animation-delay: 0.2s; }
+        .animate-stagger > *:nth-child(3) { animation-delay: 0.3s; }
+        .animate-stagger > *:nth-child(4) { animation-delay: 0.4s; }
+
+        .neon-switch:checked + .switch-slider {
+            background: #00e479;
+            box-shadow: 0 0 20px rgba(0, 228, 121, 0.4);
+        }
+
+        .veridian-glow {
+            color: #00e479;
+            text-shadow: 0 0 12px rgba(0, 228, 121, 0.5);
+            font-variation-settings: 'FILL' 1, 'wght' 300;
+        }
+
+        .mono-data {
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: -0.05em;
+            font-weight: 500;
+        }
+
+        .editorial-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            align-items: end;
+            gap: 2rem;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        
+        .active-flow-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 228, 121, 0.6), transparent);
+            filter: blur(0.5px);
+            animation: flow-shimmer 3s linear infinite;
+        }
+
+        @keyframes flow-shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+    </style>
+</head>
+<body class="font-body-md antialiased pb-32">
+<!-- Top Attribution -->
+<div class="fixed top-4 left-0 w-full flex justify-center z-[100] pointer-events-none">
+<span class="font-mono text-[10px] uppercase tracking-[0.4em] text-white opacity-40">Produced by muhib.studios</span>
+</div>
+<!-- Quantum Engine Background -->
+<div id="quantum-engine">
+<div class="quantum-ribbon w-[200%] h-[150%] top-[-25%] left-[-50%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-surface-tint/25 via-transparent to-transparent" id="ribbon-1"></div>
+<div class="quantum-ribbon w-[180%] h-[140%] bottom-[-20%] right-[-40%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-secondary/20 via-transparent to-transparent" id="ribbon-2"></div>
+</div>
+<!-- Header -->
+<header class="fixed top-0 w-full bg-[#050914]/60 backdrop-blur-2xl flex justify-between items-center px-container-padding-mobile md:px-container-padding-desktop h-20 z-50 border-b border-white/5">
+<div class="flex items-center gap-3">
+<div class="relative group">
+<span class="material-symbols-outlined text-surface-tint text-3xl group-hover:scale-110 transition-transform duration-500" style="font-variation-settings: 'FILL' 1;">fluid_meditation</span>
+<div class="absolute -inset-2 bg-surface-tint/20 blur-xl rounded-full"></div>
+</div>
+<h1 class="font-headline-lg text-xl font-extrabold tracking-tighter text-white">ECOSYNC<span class="text-surface-tint ml-0.5 text-[10px] tracking-[0.2em] font-mono align-top opacity-80">PRIME</span></h1>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-surface-tint transition-colors">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'wght' 300;">window</span>
+</button>
+<div class="relative p-[1.5px] bg-gradient-to-br from-white/30 to-transparent rounded-full">
+<img alt="User" class="w-10 h-10 rounded-full object-cover grayscale hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCy6rwq3laD-hAMv1ioO3Tn_4VTNIHNYFytaf2oa1cyI6xiOUJEi-wn7zJe76r7lnysO1NvTB_TcGTJyMOrM5af82KITFcWWfsSlxQAUc-s85yHMvcl_RwyAc27WTaktI503LlmRklB1MwK4MZT73hI2HCtoxQChc7j-D5bOupG2GP1V6glES8XzBjm-cN-_jIEONhru2fnurd3q9hC6QClxVMWgmugqXI3ikR5HfeWcB94snBKSHl3K1urTBxF9IQUfsiqac_I-PA"/>
+</div>
+</div>
+</header>
+<main class="pt-32 px-container-padding-mobile md:px-container-padding-desktop max-w-4xl mx-auto">
+<!-- Asymmetrical Editorial Header -->
+<div class="editorial-header mb-14">
+<div>
+<span class="font-mono text-[11px] text-surface-tint/80 mb-4 block tracking-[0.3em] uppercase">Autonomous Core Optimization</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-display-lg text-white mb-2 leading-[0.85]">Smart<br/>Routines</h2>
+</div>
+<div class="text-right pb-1">
+<div class="font-mono text-4xl font-black text-surface-tint mb-1 opacity-90">03</div>
+<p class="font-mono text-[10px] text-on-surface-variant leading-tight max-w-[120px] ml-auto uppercase tracking-wider">Active Protocols Stream</p>
+</div>
+</div>
+<!-- Automation Stack -->
+<div class="space-y-6 animate-stagger">
+<!-- Routine 1: Eco Night Mode -->
+<div class="premium-glass rim-light-active rounded-[40px] p-8 group overflow-hidden">
+<div class="technical-grid"></div>
+<div class="flex justify-between items-start mb-12 relative z-10">
+<div class="flex gap-6">
+<div class="w-16 h-16 rounded-2xl bg-white/[0.04] flex items-center justify-center border border-white/10 group-hover:border-surface-tint/40 transition-colors shadow-inner">
+<span class="material-symbols-outlined veridian-glow text-3xl" style="font-variation-settings: 'opsz' 40;">bedtime</span>
+</div>
+<div>
+<h3 class="font-headline-md text-white mb-1.5 tracking-tight">Eco Night Mode</h3>
+<div class="flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-surface-tint animate-pulse shadow-[0_0_8px_#00e479]"></span>
+<span class="font-mono text-[11px] text-on-surface-variant uppercase tracking-[0.15em]">Active • 23:00 — 06:00</span>
+</div>
+</div>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer neon-switch" type="checkbox"/>
+<div class="w-14 h-7 bg-white/5 rounded-full switch-slider transition-all duration-500 after:content-[''] after:absolute after:top-1.5 after:left-1.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-7"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-2 relative z-10">
+<div class="p-6 rounded-3xl bg-white/[0.03] border border-white/5 backdrop-blur-sm">
+<span class="font-mono text-[10px] text-on-surface-variant block mb-4 tracking-widest uppercase">Climate Setpoint</span>
+<span class="mono-data text-3xl text-white">68.0<span class="text-on-surface-variant text-xl">°F</span></span>
+</div>
+<div class="p-6 rounded-3xl bg-white/[0.03] border border-white/5 backdrop-blur-sm">
+<span class="font-mono text-[10px] text-on-surface-variant block mb-4 tracking-widest uppercase">System Yield</span>
+<span class="mono-data text-3xl text-surface-tint">+12.4<span class="text-surface-tint/60 text-xl">%</span></span>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 w-full overflow-hidden h-[1px]">
+<div class="active-flow-line w-full"></div>
+</div>
+</div>
+<!-- Routine 2: Solar Harvest -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<div class="md:col-span-8 premium-glass rim-light-active rounded-[40px] p-8 group relative overflow-hidden">
+<div class="technical-grid"></div>
+<div class="flex justify-between items-start mb-10 relative z-10">
+<div class="flex gap-6">
+<div class="w-16 h-16 rounded-2xl bg-white/[0.04] flex items-center justify-center border border-white/10 group-hover:border-surface-tint/40 transition-colors">
+<span class="material-symbols-outlined veridian-glow text-3xl" style="font-variation-settings: 'opsz' 40;">wb_sunny</span>
+</div>
+<div>
+<h3 class="font-headline-md text-white mb-1.5 tracking-tight">Solar Harvest</h3>
+<span class="font-mono text-[11px] text-surface-tint uppercase tracking-[0.2em] font-semibold">Peak Potential Sync</span>
+</div>
+</div>
+<div class="w-14 h-7 bg-surface-tint rounded-full relative shadow-[0_0_20px_rgba(0,228,121,0.3)]">
+<div class="absolute top-1.5 right-1.5 bg-white rounded-full h-4 w-4"></div>
+</div>
+</div>
+<div class="space-y-5 relative z-10">
+<div class="flex justify-between items-end mb-1">
+<span class="font-mono text-[10px] text-on-surface-variant tracking-widest uppercase">Storage Capacitance</span>
+<span class="mono-data text-xl text-white">75.02<span class="text-on-surface-variant text-sm">%</span></span>
+</div>
+<div class="h-[3px] w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-surface-tint w-3/4 shadow-[0_0_20px_rgba(0,228,121,0.8)]"></div>
+</div>
+</div>
+</div>
+<!-- Secondary Data Point -->
+<div class="md:col-span-4 premium-glass rounded-[40px] p-8 flex flex-col justify-between border-surface-tint/10 bg-surface-tint/[0.03]">
+<div class="relative">
+<span class="material-symbols-outlined text-surface-tint text-4xl mb-2" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<div class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-surface-tint animate-ping"></div>
+</div>
+<div>
+<span class="font-mono text-[10px] text-on-surface-variant block mb-2 tracking-widest uppercase">Current Draw</span>
+<span class="mono-data text-4xl text-white">0.4<span class="text-on-surface-variant text-xl ml-1">kW</span></span>
+</div>
+</div>
+</div>
+<!-- Routine 3: Smart Away (Inactive) -->
+<div class="premium-glass rounded-[40px] p-8 opacity-40 hover:opacity-100 transition-all duration-700 filter grayscale hover:grayscale-0 group">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 rounded-2xl bg-white/[0.04] flex items-center justify-center border border-white/10 group-hover:border-white/30 transition-colors">
+<span class="material-symbols-outlined text-white/50 text-3xl" style="font-variation-settings: 'wght' 300;">sensor_window</span>
+</div>
+<div>
+<h3 class="font-headline-md text-white/70 mb-1 tracking-tight">Smart Away</h3>
+<span class="font-mono text-[11px] text-white/40 uppercase tracking-[0.2em]">Idle • Geofence Active</span>
+</div>
+</div>
+<div class="w-14 h-7 bg-white/10 rounded-full relative after:content-[''] after:absolute after:top-1.5 after:left-1.5 after:bg-white/40 after:rounded-full after:h-4 after:w-4"></div>
+</div>
+</div>
+<!-- Routine 4: Air Link -->
+<div class="premium-glass rim-light-active rounded-[40px] p-8 overflow-hidden relative">
+<div class="technical-grid"></div>
+<div class="flex justify-between items-start mb-10 relative z-10">
+<div class="flex gap-6">
+<div class="w-16 h-16 rounded-2xl bg-white/[0.04] flex items-center justify-center border border-white/10 group-hover:border-surface-tint/40 transition-colors">
+<span class="material-symbols-outlined veridian-glow text-3xl" style="font-variation-settings: 'opsz' 40;">airwave</span>
+</div>
+<div>
+<h3 class="font-headline-md text-white mb-1.5 tracking-tight">Air Quality Link</h3>
+<div class="flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-surface-tint animate-pulse shadow-[0_0_8px_#00e479]"></span>
+<span class="font-mono text-[11px] text-on-surface-variant uppercase tracking-[0.15em]">Environment Stabilizing</span>
+</div>
+</div>
+</div>
+<div class="w-14 h-7 bg-surface-tint rounded-full relative shadow-[0_0_20px_rgba(0,228,121,0.3)]">
+<div class="absolute top-1.5 right-1.5 bg-white rounded-full h-4 w-4"></div>
+</div>
+</div>
+<div class="flex flex-wrap gap-3 relative z-10">
+<div class="px-5 py-2.5 rounded-2xl bg-white/[0.04] border border-white/10 font-mono text-[11px] text-on-surface-variant flex items-center gap-2.5 uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-surface-tint shadow-[0_0_8px_#00e479]"></span> Purifier: Active
+                </div>
+<div class="px-5 py-2.5 rounded-2xl bg-white/[0.04] border border-white/10 font-mono text-[11px] text-on-surface-variant uppercase tracking-wider">
+                    Logic 2.4.9
+                </div>
+<div class="px-5 py-2.5 rounded-2xl bg-surface-tint/10 border border-surface-tint/20 font-mono text-[11px] text-surface-tint font-bold tracking-widest">
+                    AQI 14 [OPTIMAL]
+                </div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Trigger -->
+<button class="fixed bottom-28 right-8 w-16 h-16 rounded-3xl bg-surface-tint flex items-center justify-center shadow-[0_20px_50px_rgba(0,228,121,0.5)] group z-40 hover:scale-110 transition-all duration-500">
+<span class="material-symbols-outlined text-on-primary text-3xl group-hover:rotate-180 transition-transform duration-700">add</span>
+</button>
+<!-- Navigation -->
+<nav class="fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-sm h-18 rounded-[32px] bg-[#0c1428]/80 backdrop-blur-3xl border border-white/10 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.8)] flex justify-around items-center px-4 z-50">
+<a class="p-3 text-white/30 hover:text-white transition-all transform hover:scale-110" href="../premium_dashboard/">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 300;">grid_view</span>
+</a>
+<a class="p-3 text-white/30 hover:text-white transition-all transform hover:scale-110" href="../premium_resource_analytics_lab/">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 300;">query_stats</span>
+</a>
+<div class="relative">
+<a class="p-5 bg-surface-tint text-on-primary rounded-[24px] shadow-[0_10px_30px_rgba(0,228,121,0.5)] flex items-center justify-center transform -translate-y-2 hover:scale-110 transition-all" href="../ecosync_ultra_premium_automations_judge_s_refinement/">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; font-size: 28px;">eco</span>
+</a>
+</div>
+<a class="p-3 text-white/30 hover:text-white transition-all transform hover:scale-110" href="../premium_economics_lab_dashboard/">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 300;">terminal</span>
+</a>
+<a class="p-3 text-white/30 hover:text-white transition-all transform hover:scale-110" href="../ecosync_ultra_premium_settings_judge_s_refinement/">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 300;">person</span>
+</a>
+</nav>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const ribbon1 = document.getElementById('ribbon-1');
+        const ribbon2 = document.getElementById('ribbon-2');
+
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY;
+            const move1 = scrollPos * 0.12;
+            const move2 = scrollPos * 0.18;
+            
+            ribbon1.style.transform = `translate(${move1}px, ${move1 * 0.4}px) rotate(${move1 * 0.015}deg)`;
+            ribbon2.style.transform = `translate(-${move2}px, -${move2 * 0.25}px) rotate(-${move2 * 0.008}deg)`;
+        });
+
+        // Sophisticated Drift animation
+        let time = 0;
+        function drift() {
+            time += 0.004;
+            const d1X = Math.sin(time * 0.8) * 40;
+            const d1Y = Math.cos(time * 1.1) * 30;
+            const d2X = Math.cos(time * 0.7) * 50;
+            const d2Y = Math.sin(time * 0.9) * 40;
+
+            ribbon1.style.left = `calc(-50% + ${d1X}px)`;
+            ribbon1.style.top = `calc(-25% + ${d1Y}px)`;
+            
+            ribbon2.style.right = `calc(-40% + ${d2X}px)`;
+            ribbon2.style.bottom = `calc(-20% + ${d2Y}px)`;
+            
+            requestAnimationFrame(drift);
+        }
+        drift();
+
+        // High-precision magnetic micro-interactions
+        document.querySelectorAll('.premium-glass').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 30;
+                const rotateY = (centerX - x) / 30;
+                
+                card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                
+                // Dynamic rim highlight follow
+                if (card.classList.contains('rim-light-active')) {
+                    card.style.borderColor = `rgba(0, 228, 121, ${0.2 + Math.abs(rotateX/50)})`;
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1200px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                if (!card.classList.contains('rim-light-active')) {
+                    card.style.borderColor = 'rgba(255, 255, 255, 0.06)';
+                } else {
+                    card.style.borderColor = 'rgba(0, 228, 121, 0.3)';
+                }
+            });
+        });
+    });
+</script>
+</body></html>

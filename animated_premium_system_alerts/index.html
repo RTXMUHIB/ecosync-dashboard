@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EcoSync | Luminous Engine Alerts</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-secondary": "#ffffff",
+                "primary-fixed": "#64ff92",
+                "background": "#020617",
+                "on-background": "#f8fafc",
+                "secondary": "#38bdf8",
+                "on-secondary-fixed-variant": "#004493",
+                "on-secondary-container": "#fefcff",
+                "on-tertiary": "#ffffff",
+                "on-surface-variant": "#94a3b8",
+                "surface-tint": "#006d32",
+                "error-container": "#450a0a",
+                "tertiary-fixed": "#dae2fd",
+                "surface-container-low": "#0f172a",
+                "outline-variant": "#334155",
+                "on-tertiary-container": "#3f475c",
+                "on-primary-container": "#bbf7d0",
+                "outline": "#475569",
+                "on-surface": "#f1f5f9",
+                "on-secondary-fixed": "#001a41",
+                "on-primary-fixed": "#00210b",
+                "inverse-primary": "#30e375",
+                "on-primary-fixed-variant": "#005224",
+                "error": "#ef4444",
+                "secondary-container": "#0369a1",
+                "on-tertiary-fixed-variant": "#3f465c",
+                "surface-dim": "#020617",
+                "surface-container-highest": "#1e293b",
+                "inverse-surface": "#f8fafc",
+                "secondary-fixed-dim": "#adc7ff",
+                "surface-container-high": "#1e293b",
+                "secondary-fixed": "#d8e2ff",
+                "on-tertiary-fixed": "#131b2e",
+                "surface-variant": "#1e293b",
+                "surface-container-lowest": "#020617",
+                "primary-fixed-dim": "#30e375",
+                "primary-container": "#065f46",
+                "tertiary-fixed-dim": "#bec6e0",
+                "primary": "#10b981",
+                "tertiary-container": "#334155",
+                "inverse-on-surface": "#020617",
+                "surface-container": "#0f172a",
+                "surface": "#020617",
+                "on-primary": "#000000",
+                "on-error": "#ffffff",
+                "tertiary": "#94a3b8",
+                "surface-bright": "#1e293b",
+                "on-error-container": "#fecaca"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.5rem",
+                "lg": "0.75rem",
+                "xl": "1rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Space Grotesk", "sans-serif"],
+                "display": ["Space Grotesk", "sans-serif"],
+                "body": ["Inter", "sans-serif"],
+                "label": ["Inter", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Space Grotesk', sans-serif; background: #020617; }
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-nav {
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Quantum Flow Particles */
+        #quantum-flow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 50%, #0f172a 0%, #020617 100%);
+        }
+        .particle {
+            position: absolute;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: float 20s infinite alternate linear;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(100vw, 100vh) scale(1.5); }
+        }
+
+        /* Glitch Effect */
+        .glitch-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+            animation: scanline 6s linear infinite;
+        }
+        @keyframes scanline {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 100%; }
+        }
+
+        /* Pulse Animations */
+        .pulse-red { animation: pulse-red 2s infinite; }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        
+        .pulse-green { animation: pulse-green 3s infinite; }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.3); }
+            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .circular-progress {
+            background: conic-gradient(#10b981 var(--progress), #1e293b 0deg);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .circular-progress::before {
+            content: "";
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            background: #0f172a;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary/30 selection:text-primary-fixed min-h-screen">
+<div id="quantum-flow">
+<div class="particle w-96 h-96 top-[-10%] left-[-10%]"></div>
+<div class="particle w-[500px] h-[500px] bottom-[-20%] right-[-10%]" style="background: rgba(56, 189, 248, 0.05); animation-delay: -5s;"></div>
+<div class="particle w-64 h-64 top-[30%] right-[20%]" style="background: rgba(239, 68, 68, 0.03); animation-delay: -10s;"></div>
+</div>
+<!-- Top AppBar -->
+<header class="sticky top-0 z-50 glass-nav">
+<div class="px-6 py-4 flex items-center justify-between max-w-5xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqa9OCiA00UmlMZ3cwtZwlC-tEXjhJxHWYQ86gNTtVEC17UZ8DtqohIqRYDY0Tet_-Jse0mnPXUbwi666dqIzBcZzlYDxNDcPFIxtp2N-GEGDA9rrktRlYjIy9jZT9UgldtWVccGW_pf2lWX_-w9Dt2cM0tEn-cjW0vOdja0jd9iJawjG80qxbicKm60Uax4GucAuunDMygqD-HX0W_zSAwhJVHchRbJOMmf_vLTJ7yhH5JNmHxYk-ph2XF3tGRtwDI_Xfjo3LywQ"/>
+</div>
+<h1 class="text-xl font-headline font-bold tracking-tighter text-on-background">ECO<span class="text-primary">SYNC</span></h1>
+</div>
+<button class="relative w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container rounded-full transition-colors border border-white/5">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full ring-4 ring-background"></span>
+</button>
+</div>
+</header>
+<main class="max-w-5xl mx-auto px-6 py-8 mb-24 relative">
+<!-- Title Section -->
+<div class="mb-10">
+<h2 class="text-3xl md:text-5xl font-headline font-bold mb-3 tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-on-background via-on-background to-on-surface-variant">System Alerts</h2>
+<p class="text-on-surface-variant text-sm md:text-base max-w-xl font-light leading-relaxed">Real-time monitoring of your resource intelligence engine. Review active incidents and optimization logs below.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Critical Section -->
+<section class="lg:col-span-7 space-y-6">
+<!-- Critical Water Leak Alert -->
+<div class="relative overflow-hidden rounded-xl glass p-6 group border-l-4 border-error pulse-red">
+<div class="flex flex-col md:flex-row gap-6">
+<div class="w-16 h-16 rounded-xl bg-error/10 border border-error/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-error text-4xl animate-pulse">water_damage</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-error/20 text-error border border-error/30 px-3 py-1 rounded-md text-[10px] font-bold font-headline uppercase tracking-widest">Critical Incident</span>
+<span class="text-[10px] text-on-surface-variant font-mono uppercase">02m 45s ago</span>
+</div>
+<h3 class="text-xl font-headline font-bold mb-2 text-on-background">Water Leak Alert</h3>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed font-light">Continuous flow detected in the Master Bathroom line. Potential pipe failure or valve malfunction. Main shut-off recommended.</p>
+<div class="flex flex-wrap gap-3">
+<button class="px-6 py-2.5 bg-error text-white rounded-lg hover:bg-error/90 transition-all font-bold text-xs uppercase tracking-widest shadow-lg shadow-error/20">
+                                Shut Off Water
+                            </button>
+<button class="px-6 py-2.5 bg-white/5 text-on-surface rounded-lg hover:bg-white/10 border border-white/10 transition-all font-bold text-xs uppercase tracking-widest">
+                                View Details
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Peak Rate Warning -->
+<div class="relative overflow-hidden rounded-xl glass p-6 border-l-4 border-secondary shadow-lg shadow-secondary/5">
+<div class="flex gap-6">
+<div class="w-12 h-12 rounded-lg bg-secondary/10 border border-secondary/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary">bolt</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest">Network Advisory</span>
+<span class="text-[10px] text-on-surface-variant font-mono">45m ago</span>
+</div>
+<h3 class="text-lg font-headline font-bold mb-1 text-on-background">Peak Rate Warning</h3>
+<p class="text-on-surface-variant text-sm mb-4 font-light">Grid demand is currently high. Energy costs are <span class="text-secondary-fixed">40% above baseline</span>. System suggests deferring dishwasher cycles.</p>
+<button class="text-primary font-bold text-xs uppercase tracking-widest flex items-center gap-2 group">
+                            Optimize Usage 
+                            <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Sidebar Section -->
+<aside class="lg:col-span-5 space-y-6">
+<!-- Automation Success -->
+<div class="rounded-xl glass p-6 border-l-4 border-primary pulse-green">
+<div class="flex items-start gap-4">
+<div class="p-2 rounded-lg bg-primary/10 border border-primary/20 text-primary">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-primary text-sm uppercase tracking-widest mb-1">Automation Success</h4>
+<p class="text-xs text-on-surface-variant font-light leading-relaxed">Solar array optimization complete. Battery reserves filled to 85% efficiency.</p>
+<button class="mt-4 text-[10px] font-bold text-on-surface-variant hover:text-primary transition-colors tracking-widest border-b border-outline-variant">DISMISS</button>
+</div>
+</div>
+</div>
+<!-- System Health Card (High-Fidelity Indicators) -->
+<div class="glass rounded-xl p-6 relative overflow-hidden">
+<h4 class="text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.3em] mb-8">Engine Vitals</h4>
+<div class="grid grid-cols-2 gap-6">
+<div class="flex flex-col items-center gap-3">
+<div class="relative circular-progress" style="--progress: 320deg;">
+<span class="relative z-10 text-[10px] font-bold text-primary">94%</span>
+</div>
+<div class="text-center">
+<span class="block text-[10px] uppercase font-bold text-on-surface-variant tracking-wider">Cloud Sync</span>
+<span class="text-[9px] font-mono text-primary/70">STABLE</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-3">
+<div class="w-10 h-10 flex items-end justify-between gap-1 pb-1">
+<div class="w-1 bg-secondary rounded-t-full h-[20%] animate-[bounce_2s_infinite]"></div>
+<div class="w-1 bg-secondary rounded-t-full h-[45%] animate-[bounce_2.5s_infinite]"></div>
+<div class="w-1 bg-secondary rounded-t-full h-[30%] animate-[bounce_1.8s_infinite]"></div>
+<div class="w-1 bg-secondary rounded-t-full h-[60%] animate-[bounce_2.2s_infinite]"></div>
+</div>
+<div class="text-center">
+<span class="block text-[10px] uppercase font-bold text-on-surface-variant tracking-wider">Node Latency</span>
+<span class="text-[9px] font-mono text-secondary">12ms</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Monitoring Image (Glitch Effect) -->
+<div class="rounded-xl overflow-hidden aspect-video relative group border border-white/5">
+<img alt="Smart Home Hub" class="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaCCmPXoIRn_gB8djMPR_G5WicDjJy20tFvICKwurS2f2z5c5mjHSHx0qliDtfKhVxFz8sgnJupXU7ZUD00H1GkMvDWmnPcO2NrNqzs8N1StcSBd5cbab6AIDR3s-HuzBpztD9oJgXwXu39ER6yX3t4L_qU_mhp2Vo28vWec-jOAaUBrbUE1GO9h5umgekb5bC_kNLJbKsH_avPzlnK_Jt7Z2LzgKQSF-PPcJaj4aDFoujoygPoV8uAt4BnX-aL_B6GShwpTs2taQ"/>
+<div class="glitch-overlay opacity-30"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent p-4 flex flex-col justify-end">
+<div class="flex items-center gap-2 mb-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[10px] font-bold text-primary uppercase tracking-widest">Live Feed</span>
+</div>
+<p class="text-on-surface text-[10px] font-mono uppercase tracking-wider">Gateway 01-A: Active Scanning</p>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 glass-nav border-none flex md:hidden justify-around items-center px-4 py-4">
+<a href="../animated_premium_dashboard_1/">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">dashboard</span>
+<span class="text-[9px] font-bold uppercase tracking-widest text-on-surface-variant">Dashboard</span>
+</a>
+<a href="../animated_premium_usage_history_1/">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">analytics</span>
+<span class="text-[9px] font-bold uppercase tracking-widest text-on-surface-variant">Usage</span>
+</a>
+<a href="../animated_premium_automations_1/">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">dynamic_feed</span>
+<span class="text-[9px] font-bold uppercase tracking-widest text-on-surface-variant">Auto</span>
+</a>
+<a href="../animated_premium_settings/">
+<div class="p-2 bg-primary/20 rounded-lg text-primary border border-primary/30">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">tune</span>
+</div>
+<span class="text-[9px] font-bold uppercase tracking-widest text-primary">Settings</span>
+</a>
+</nav>
+<!-- Web Navigation -->
+<div class="hidden md:flex fixed top-1/2 -translate-y-1/2 left-6 flex-col gap-6 p-3 glass rounded-2xl shadow-2xl z-50 border border-white/5">
+<a class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-white/5 text-on-surface-variant hover:text-primary transition-all" href="../animated_premium_dashboard_1/">
+<span class="material-symbols-outlined">dashboard</span>
+</a>
+<a class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-white/5 text-on-surface-variant hover:text-primary transition-all" href="../animated_premium_usage_history_1/">
+<span class="material-symbols-outlined">analytics</span>
+</a>
+<a class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-white/5 text-on-surface-variant hover:text-primary transition-all" href="../animated_premium_automations_1/">
+<span class="material-symbols-outlined">dynamic_feed</span>
+</a>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl bg-primary text-on-primary shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">tune</span>
+</button>
+</div>
+<script>
+    // Micro-interaction: Dismiss functionality
+    document.querySelectorAll('button').forEach(btn => {
+        if (btn.innerText.toLowerCase() === 'dismiss') {
+            btn.addEventListener('click', function() {
+                const card = this.closest('.rounded-xl');
+                card.style.transition = 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
+                card.style.opacity = '0';
+                card.style.transform = 'scale(0.95) translateY(10px)';
+                card.style.filter = 'blur(10px)';
+                setTimeout(() => card.remove(), 400);
+            });
+        }
+    });
+
+    // Random glitch trigger for the live feed
+    const glitchOverlay = document.querySelector('.glitch-overlay');
+    setInterval(() => {
+        if (glitchOverlay) {
+            glitchOverlay.style.opacity = Math.random() > 0.8 ? '0.6' : '0.3';
+            setTimeout(() => {
+                glitchOverlay.style.opacity = '0.3';
+            }, 100);
+        }
+    }, 2000);
+</script>
+</body></html>

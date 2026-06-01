@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Routines | EcoSync</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#00e479",
+                        "on-background": "#dee1f7",
+                        "on-tertiary": "#68000b",
+                        "secondary-fixed-dim": "#98cbff",
+                        "on-error": "#690005",
+                        "on-tertiary-container": "#c01c27",
+                        "surface-container-high": "#25293a",
+                        "primary-fixed-dim": "#00e479",
+                        "secondary-fixed": "#cfe5ff",
+                        "on-tertiary-fixed-variant": "#930014",
+                        "primary": "#f1ffef",
+                        "outline": "#849585",
+                        "tertiary": "#fffaf9",
+                        "inverse-surface": "#dee1f7",
+                        "on-surface": "#dee1f7",
+                        "on-secondary": "#003354",
+                        "tertiary-container": "#ffd5d1",
+                        "surface-bright": "#343949",
+                        "secondary": "#98cbff",
+                        "tertiary-fixed": "#ffdad7",
+                        "on-surface-variant": "#b9cbb9",
+                        "primary-fixed": "#60ff99",
+                        "surface-container-low": "#161b2b",
+                        "primary-container": "#00ff88",
+                        "outline-variant": "#3b4b3d",
+                        "tertiary-fixed-dim": "#ffb3ae",
+                        "background": "#0e1322",
+                        "surface-variant": "#2f3445",
+                        "inverse-on-surface": "#2b3040",
+                        "error": "#ffb4ab",
+                        "surface-container": "#1a1f2f",
+                        "on-secondary-fixed-variant": "#004a77",
+                        "on-primary": "#003919",
+                        "on-tertiary-fixed": "#410004",
+                        "surface-dim": "#0e1322",
+                        "on-secondary-container": "#003558",
+                        "surface-container-highest": "#2f3445",
+                        "on-primary-fixed-variant": "#005228",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#007139",
+                        "surface": "#0e1322",
+                        "error-container": "#93000a",
+                        "secondary-container": "#00a2fd",
+                        "on-secondary-fixed": "#001d33",
+                        "inverse-primary": "#006d37",
+                        "surface-container-lowest": "#090e1c",
+                        "on-primary-fixed": "#00210c"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}]
+                    },
+                    "spacing": {
+                        "container-padding-mobile": "20px",
+                        "unit": "8px",
+                        "container-padding-desktop": "40px",
+                        "gutter": "24px",
+                        "card-gap": "24px"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0e1322;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 228, 121, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 162, 253, 0.05) 0%, transparent 40%);
+            min-height: 100vh;
+            color: #dee1f7;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(47, 52, 69, 0.4);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 0.5px solid rgba(255, 255, 255, 0.12);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 228, 121, 0.4);
+            box-shadow: 0 0 25px rgba(0, 228, 121, 0.1);
+        }
+
+        .luminous-active {
+            border-color: rgba(0, 228, 121, 0.6) !important;
+            box-shadow: 0 0 30px rgba(0, 228, 121, 0.15), inset 0 0 10px rgba(0, 228, 121, 0.1) !important;
+        }
+
+        .active-flow-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00e479, transparent);
+            background-size: 200% 100%;
+            animation: flow-animation 3s linear infinite;
+        }
+
+        @keyframes flow-animation {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .active-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400;
+            color: #00e479;
+            filter: drop-shadow(0 0 8px rgba(0, 228, 121, 0.5));
+        }
+
+        .fab-glow {
+            box-shadow: 0 12px 40px rgba(0, 228, 121, 0.3), inset 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .scroll-mask {
+            mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md antialiased pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full bg-surface/60 backdrop-blur-[30px] flex justify-between items-center px-container-padding-mobile md:px-container-padding-desktop h-16 z-50 border-b border-white/10 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-surface-tint text-3xl" style="font-variation-settings: 'FILL' 1;">bubble_chart</span>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">EcoSync</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+<div class="w-10 h-10 rounded-full border border-white/10 bg-surface-container overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A premium high-resolution portrait of a futuristic professional user avatar for a technology interface. The avatar features clean, modern aesthetic details with soft, cinematic lighting that highlights subtle skin textures and depth. The background is a blurred, deep navy technological space, maintaining a high-end luxury tech feel consistent with a sophisticated environmental monitoring dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCy6rwq3laD-hAMv1ioO3Tn_4VTNIHNYFytaf2oa1cyI6xiOUJEi-wn7zJe76r7lnysO1NvTB_TcGTJyMOrM5af82KITFcWWfsSlxQAUc-s85yHMvcl_RwyAc27WTaktI503LlmRklB1MwK4MZT73hI2HCtoxQChc7j-D5bOupG2GP1V6glES8XzBjm-cN-_jIEONhru2fnurd3q9hC6QClxVMWgmugqXI3ikR5HfeWcB94snBKSHl3K1urTBxF9IQUfsiqac_I-PA"/>
+</div>
+</div>
+</header>
+<main class="pt-24 px-container-padding-mobile md:px-container-padding-desktop max-w-4xl mx-auto">
+<!-- Screen Header -->
+<div class="mb-10">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Smart Routines</h2>
+<p class="font-body-md text-on-surface-variant/80">3 active optimizations maintaining peak system efficiency.</p>
+</div>
+<!-- Automation Flow Stack -->
+<div class="space-y-card-gap">
+<!-- Routine 1: Eco Night Mode -->
+<div class="glass-card luminous-active rounded-[24px] p-6 relative overflow-hidden group">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-2xl bg-surface-tint/10 flex items-center justify-center border border-surface-tint/20">
+<span class="material-symbols-outlined active-icon text-3xl">nights_stay</span>
+</div>
+<div>
+<h3 class="font-headline-md text-on-surface text-lg">Eco Night Mode</h3>
+<p class="font-label-sm text-surface-tint">Currently Active • 11:00 PM - 06:00 AM</p>
+</div>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-surface-tint"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+<div class="bg-white/5 rounded-xl p-3 border border-white/5">
+<span class="font-label-sm text-on-surface-variant block mb-1">HVAC</span>
+<span class="font-body-md text-on-surface">Sleep 68°F</span>
+</div>
+<div class="bg-white/5 rounded-xl p-3 border border-white/5">
+<span class="font-label-sm text-on-surface-variant block mb-1">Lights</span>
+<span class="font-body-md text-on-surface">Moonlight 5%</span>
+</div>
+<div class="bg-white/5 rounded-xl p-3 border border-white/5 col-span-2 md:col-span-1">
+<span class="font-label-sm text-on-surface-variant block mb-1">Efficiency</span>
+<span class="font-body-md text-surface-tint font-bold">+12% Gain</span>
+</div>
+</div>
+<!-- Animated Flow Line -->
+<div class="absolute bottom-0 left-0 w-full active-flow-line opacity-60"></div>
+</div>
+<!-- Routine 2: Solar Harvest -->
+<div class="glass-card rounded-[24px] p-6 relative group border-surface-tint/40 luminous-active">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-2xl bg-surface-tint/10 flex items-center justify-center border border-surface-tint/20">
+<span class="material-symbols-outlined active-icon text-3xl">solar_power</span>
+</div>
+<div>
+<h3 class="font-headline-md text-on-surface text-lg">Solar Harvest</h3>
+<p class="font-label-sm text-surface-tint">Peak Potential Detected • Logic-Driven</p>
+</div>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-surface-tint"></div>
+</div>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<div class="flex-1 h-2 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-surface-tint w-3/4 shadow-[0_0_10px_rgba(0,228,121,0.5)]"></div>
+</div>
+<span class="font-label-md text-on-surface">75%</span>
+</div>
+<p class="font-body-md text-on-surface-variant/70 mb-4">Diverting surplus energy to EV charging and backup storage based on forecast.</p>
+<div class="absolute bottom-0 left-0 w-full active-flow-line opacity-60"></div>
+</div>
+<!-- Routine 3: Smart Away (Inactive) -->
+<div class="glass-card rounded-[24px] p-6 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10">
+<span class="material-symbols-outlined text-on-surface-variant text-3xl">house_siding</span>
+</div>
+<div>
+<h3 class="font-headline-md text-on-surface text-lg">Smart Away</h3>
+<p class="font-label-sm text-on-surface-variant/60">Paused • Triggers on Geofence Exit</p>
+</div>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-surface-tint"></div>
+</div>
+</div>
+</div>
+<!-- Routine 4: Humidity Control -->
+<div class="glass-card rounded-[24px] p-6 relative border-surface-tint/40 luminous-active">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-2xl bg-surface-tint/10 flex items-center justify-center border border-surface-tint/20">
+<span class="material-symbols-outlined active-icon text-3xl">water_drop</span>
+</div>
+<div>
+<h3 class="font-headline-md text-on-surface text-lg">Air Quality Link</h3>
+<p class="font-label-sm text-surface-tint">Stabilizing • 45% Targeted</p>
+</div>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-surface-tint"></div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-label-sm text-on-surface-variant">Purifier: On</span>
+<span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-label-sm text-on-surface-variant">HEPA Status: Optimal</span>
+<span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-label-sm text-on-surface-variant">Dehumidifier: Logic 2</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full active-flow-line opacity-60"></div>
+</div>
+</div>
+</main>
+<!-- FAB: Create New Routine -->
+<button class="fixed bottom-28 right-8 w-16 h-16 rounded-full glass-card bg-surface-tint/90 flex items-center justify-center fab-glow border-white/20 group z-40">
+<span class="material-symbols-outlined text-on-primary text-4xl group-hover:rotate-90 transition-transform duration-500">add</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md rounded-full bg-surface-container/40 backdrop-blur-[25px] border border-white/10 shadow-[0_0_20px_rgba(0,228,121,0.15)] flex justify-around items-center py-2 px-4 z-50">
+<a class="flex items-center justify-center text-on-surface-variant/70 p-3 hover:text-surface-tint transition-all active:scale-90 duration-300 ease-out" href="../premium_dashboard/">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+</a>
+<a class="flex items-center justify-center text-on-surface-variant/70 p-3 hover:text-surface-tint transition-all active:scale-90 duration-300 ease-out" href="../premium_usage_history/">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+</a>
+<a class="flex items-center justify-center bg-surface-tint/20 text-surface-tint rounded-full p-3 shadow-[0_0_15px_rgba(0,228,121,0.3)] active:scale-90 duration-300 ease-out" href="../premium_automations/">
+<span class="material-symbols-outlined" data-icon="eco" style="font-variation-settings: 'FILL' 1;">eco</span>
+</a>
+<a class="flex items-center justify-center text-on-surface-variant/70 p-3 hover:text-surface-tint transition-all active:scale-90 duration-300 ease-out" href="../animated_premium_settings/">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+                
+                // Add a subtle tilt effect
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 25;
+                const rotateY = (centerX - x) / 25;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+            });
+        });
+    </script>
+</body></html>

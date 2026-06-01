@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EcoSync - Usage History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#00e479",
+                        "on-background": "#dee1f7",
+                        "on-tertiary": "#68000b",
+                        "secondary-fixed-dim": "#98cbff",
+                        "on-error": "#690005",
+                        "on-tertiary-container": "#c01c27",
+                        "surface-container-high": "#25293a",
+                        "primary-fixed-dim": "#00e479",
+                        "secondary-fixed": "#cfe5ff",
+                        "on-tertiary-fixed-variant": "#930014",
+                        "primary": "#f1ffef",
+                        "outline": "#849585",
+                        "tertiary": "#fffaf9",
+                        "inverse-surface": "#dee1f7",
+                        "on-surface": "#dee1f7",
+                        "on-secondary": "#003354",
+                        "tertiary-container": "#ffd5d1",
+                        "surface-bright": "#343949",
+                        "secondary": "#98cbff",
+                        "tertiary-fixed": "#ffdad7",
+                        "on-surface-variant": "#b9cbb9",
+                        "primary-fixed": "#60ff99",
+                        "surface-container-low": "#161b2b",
+                        "primary-container": "#00ff88",
+                        "outline-variant": "#3b4b3d",
+                        "tertiary-fixed-dim": "#ffb3ae",
+                        "background": "#0e1322",
+                        "surface-variant": "#2f3445",
+                        "inverse-on-surface": "#2b3040",
+                        "error": "#ffb4ab",
+                        "surface-container": "#1a1f2f",
+                        "on-secondary-fixed-variant": "#004a77",
+                        "on-primary": "#003919",
+                        "on-tertiary-fixed": "#410004",
+                        "surface-dim": "#0e1322",
+                        "on-secondary-container": "#003558",
+                        "surface-container-highest": "#2f3445",
+                        "on-primary-fixed-variant": "#005228",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#007139",
+                        "surface": "#0e1322",
+                        "error-container": "#93000a",
+                        "secondary-container": "#00a2fd",
+                        "on-secondary-fixed": "#001d33",
+                        "inverse-primary": "#006d37",
+                        "surface-container-lowest": "#090e1c",
+                        "on-primary-fixed": "#00210c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding-mobile": "20px",
+                        "unit": "8px",
+                        "container-padding-desktop": "40px",
+                        "gutter": "24px",
+                        "card-gap": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0e1322;
+            color: #dee1f7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(47, 52, 69, 0.4);
+            backdrop-filter: blur(25px);
+            border: 0.5px solid rgba(255, 255, 255, 0.12);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-pillar {
+            background: linear-gradient(180deg, rgba(0, 228, 121, 0.1) 0%, rgba(0, 228, 121, 0.02) 100%);
+            border: 0.5px solid rgba(0, 228, 121, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #00e479;
+            box-shadow: 0 0 15px rgba(0, 228, 121, 0.8);
+        }
+
+        .glow-dot {
+            box-shadow: 0 0 15px #00e479;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .animate-glow {
+            animation: pulse-glow 3s infinite ease-in-out;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(0, 228, 121, 0.2);
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="custom-scrollbar">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 w-full bg-surface/60 backdrop-blur-[30px] border-b border-white/10 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] flex justify-between items-center px-container-padding-mobile md:px-container-padding-desktop h-16 z-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-surface-tint text-2xl">bubble_chart</span>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">EcoSync</h1>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-8">
+<a class="font-label-md text-label-md text-surface-tint transition-colors" href="../premium_resource_analytics_lab/">Usage</a>
+<a href="../premium_usage_history/">Analytics</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-surface-tint transition-colors" href="../premium_automations/">Optimization</a>
+</nav>
+<div class="w-10 h-10 rounded-full border border-white/10 overflow-hidden hover:bg-white/5 transition-colors cursor-pointer">
+<img alt="User profile avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZPDH-Wkd0huhtxD_tds0SlyhYpicpfmqWtbEZpGa8evpVIy6wFZ91PNmcsVXE1Kujw_i_rMNTCb2XJygq9LKpzP4JUoCiQoE_ATD3lh3dmCMTWA5ZpjNVw4f_ua79mEpAtQsjNYSCcPcrAgEbjGMdjLMVkCLDVK3aarlVCqsBND4SWIcLtygJBbJ6krlJPC5KeGWBNu4TXrkPR49E3cGqW-TeyftPUcmbMe1PwAnQxAXRk0aLmO_KsB-AsqtOAq1aVsTH5tvqE1I"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-container-padding-mobile md:px-container-padding-desktop max-w-7xl mx-auto">
+<!-- Page Header -->
+<div class="mb-10">
+<h2 class="font-display-lg text-display-lg md:text-display-lg text-on-background opacity-90">Usage Trends</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2 max-w-2xl">Detailed monitoring of your resource consumption over the last fiscal cycle.</p>
+</div>
+<div class="bento-grid">
+<!-- Main Data Visualization: Glacial Flow Bar Chart -->
+<div class="col-span-12 lg:col-span-8 glass-card rounded-[32px] p-8 min-h-[450px] relative overflow-hidden group">
+<div class="flex justify-between items-center mb-12">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Weekly Comparison</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Consumption (kWh) vs baseline</p>
+</div>
+<div class="flex gap-2">
+<span class="bg-surface-tint/10 text-surface-tint px-4 py-1.5 rounded-full font-label-md text-label-md">Current Week</span>
+</div>
+</div>
+<div class="flex items-end justify-between h-64 px-4 gap-4 md:gap-8">
+<!-- Monday -->
+<div class="flex flex-col items-center flex-1 gap-4">
+<div class="w-full glass-pillar rounded-full" style="height: 60%;">
+<div class="pillar-glow"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mon</span>
+</div>
+<!-- Tuesday -->
+<div class="flex flex-col items-center flex-1 gap-4">
+<div class="w-full glass-pillar rounded-full" style="height: 85%;">
+<div class="pillar-glow"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tue</span>
+</div>
+<!-- Wednesday -->
+<div class="flex flex-col items-center flex-1 gap-4">
+<div class="w-full glass-pillar rounded-full" style="height: 45%;">
+<div class="pillar-glow"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Wed</span>
+</div>
+<!-- Thursday -->
+<div class="flex flex-col items-center flex-1 gap-4">
+<div class="w-full glass-pillar rounded-full" style="height: 95%;">
+<div class="pillar-glow"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Thu</span>
+</div>
+<!-- Friday -->
+<div class="flex flex-col items-center flex-1 gap-4">
+<div class="w-full glass-pillar rounded-full" style="height: 70%;">
+<div class="pillar-glow"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Fri</span>
+</div>
+<!-- Saturday -->
+<div class="flex flex-col items-center flex-1 gap-4">
+<div class="w-full glass-pillar rounded-full" style="height: 55%;">
+<div class="pillar-glow"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sat</span>
+</div>
+<!-- Sunday -->
+<div class="flex flex-col items-center flex-1 gap-4">
+<div class="w-full glass-pillar rounded-full" style="height: 40%;">
+<div class="pillar-glow"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sun</span>
+</div>
+</div>
+<!-- Background visual noise -->
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-surface-tint/5 blur-[100px] rounded-full group-hover:bg-surface-tint/10 transition-all duration-700"></div>
+</div>
+<!-- Stats Grid -->
+<div class="col-span-12 lg:col-span-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-6">
+<!-- Daily Average Energy -->
+<div class="glass-card rounded-[32px] p-8 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-white/5 rounded-2xl">
+<span class="material-symbols-outlined text-surface-tint">electric_bolt</span>
+</div>
+<span class="text-surface-tint font-label-sm">+2.4%</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Daily Average Energy</p>
+<h4 class="font-display-lg text-display-lg text-on-surface mt-1">12.8 <span class="text-headline-md opacity-50">kWh</span></h4>
+</div>
+</div>
+<!-- Weekly Savings -->
+<div class="glass-card rounded-[32px] p-8 flex flex-col justify-between border-surface-tint/20 bg-surface-tint/5">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-surface-tint/20 rounded-2xl">
+<span class="material-symbols-outlined text-surface-tint">savings</span>
+</div>
+<span class="text-surface-tint font-label-sm">Peak Performance</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Weekly Savings</p>
+<h4 class="font-display-lg text-display-lg text-surface-tint mt-1">$42.50</h4>
+</div>
+</div>
+</div>
+<!-- Efficiency Report Insight Card -->
+<div class="col-span-12 glass-card rounded-[32px] p-8 flex flex-col md:flex-row items-center gap-10">
+<div class="md:w-1/3">
+<h3 class="font-headline-md text-headline-md text-on-surface">Efficiency Report</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4">Your home is 15% more efficient than last month. We recommend adjusting your cooling schedule by 30 minutes to save an additional 4%.</p>
+<button class="mt-8 px-8 py-3 bg-surface-tint text-on-primary font-label-md text-label-md rounded-full shadow-[0_0_20px_rgba(0,228,121,0.3)] hover:scale-105 transition-transform duration-300">View Optimization Plans</button>
+</div>
+<div class="md:w-2/3 h-48 w-full relative">
+<!-- Minimalist Line Graph SVG -->
+<svg class="w-full h-full" viewBox="0 0 400 100">
+<defs>
+<lineargradient id="lineGradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" style="stop-color:rgba(0, 228, 121, 0.2)"></stop>
+<stop offset="100%" style="stop-color:rgba(0, 228, 121, 1)"></stop>
+</lineargradient>
+<filter id="glow">
+<fegaussianblur result="coloredBlur" stddeviation="2.5"></fegaussianblur>
+<femerge>
+<femergenode in="coloredBlur"></femergenode>
+<femergenode in="SourceGraphic"></femergenode>
+</femerge>
+</filter>
+</defs>
+<!-- Guideline -->
+<path d="M 0 80 Q 50 75 100 85 T 200 65 T 300 45 T 400 20" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"></path>
+<!-- Main Path -->
+<path d="M 0 80 Q 50 75 100 85 T 200 65 T 300 45 T 400 20" fill="none" filter="url(#glow)" stroke="url(#lineGradient)" stroke-width="3"></path>
+<!-- Active Point -->
+<circle class="animate-pulse" cx="400" cy="20" fill="#00e479" filter="url(#glow)" r="4"></circle>
+</svg>
+<div class="absolute bottom-0 left-0 w-full flex justify-between px-2 text-[10px] text-on-surface-variant uppercase tracking-widest opacity-50">
+<span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>Today</span>
+</div>
+</div>
+</div>
+<!-- Contextual Card: Comparative Analytics -->
+<div class="col-span-12 md:col-span-6 glass-card rounded-[32px] overflow-hidden">
+<div class="h-48 relative">
+<img class="w-full h-full object-cover" data-alt="A futuristic digital data representation of global energy networks with glowing circuits and data points floating in a deep navy void. The aesthetic is ultra-modern and high-tech, featuring crystalline textures and vibrant emerald green light trails that contrast sharply against the dark background. The scene feels vast and technically sophisticated, embodying the concept of high-end resource management and environmental monitoring." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDq_PeMaT-gatMmtfITbvkwiSbkXvDUWMBBFVQtTO2WwSQSKR25eZIso6sWDfboCI1dji-SZM5y-OZ23wlXkxLSHSehQs76Fq5_WLRrbYuNXHfN0WFw1qslGIF62udqbT5W4STNs_y0WVGzsIMpIVsudZz71UTJfL6X6735pICrF5V8aCvypXFsmPO_Iipbk-6ayO2-0rAy4M44RHHqhHJEHZQqFmMTr7vfZC802xDEpocL01rL4mCEZGbrP__t39tH-LAGg5bZvW8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+</div>
+<div class="p-8">
+<h4 class="font-headline-md text-headline-md text-on-surface">Community Impact</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">You are currently in the top 5% of energy conservers in your district.</p>
+</div>
+</div>
+<!-- Contextual Card: Upcoming Optimization -->
+<div class="col-span-12 md:col-span-6 glass-card rounded-[32px] p-8 flex flex-col justify-center">
+<div class="flex items-center gap-6 mb-6">
+<div class="w-16 h-16 rounded-2xl bg-surface-tint/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-surface-tint text-4xl">eco</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface">Renewable Harvest</h4>
+<p class="font-label-sm text-label-sm text-surface-tint">Solar peak in 4 hours</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center py-3 border-b border-white/5">
+<span class="font-body-md text-body-md">EV Charging Window</span>
+<span class="font-label-md text-label-md text-surface-tint">Optimal</span>
+</div>
+<div class="flex justify-between items-center py-3 border-b border-white/5">
+<span class="font-body-md text-body-md">HVAC Smart Cycle</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Scheduled</span>
+</div>
+<div class="flex justify-between items-center py-3">
+<span class="font-body-md text-body-md">Water Heating Prep</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Idle</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md rounded-full bg-surface-container/40 backdrop-blur-[25px] border border-white/10 shadow-[0_0_20px_rgba(0,228,121,0.15)] flex justify-around items-center py-2 px-4 z-50">
+<a class="flex items-center justify-center text-on-surface-variant/70 p-3 hover:text-surface-tint transition-all group" href="../premium_dashboard/">
+<span class="material-symbols-outlined text-2xl group-active:scale-90 duration-300">dashboard</span>
+</a>
+<a class="flex items-center justify-center bg-surface-tint/20 text-surface-tint rounded-full p-3 shadow-[0_0_15px_rgba(0,228,121,0.3)] transition-all" href="../premium_usage_history/">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</a>
+<a class="flex items-center justify-center text-on-surface-variant/70 p-3 hover:text-surface-tint transition-all group" href="../premium_automations/">
+<span class="material-symbols-outlined text-2xl group-active:scale-90 duration-300">eco</span>
+</a>
+<a class="flex items-center justify-center text-on-surface-variant/70 p-3 hover:text-surface-tint transition-all group" href="../animated_premium_settings/">
+<span class="material-symbols-outlined text-2xl group-active:scale-90 duration-300">person</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for the glass pillars
+        document.querySelectorAll('.glass-pillar').forEach(pillar => {
+            pillar.addEventListener('mouseenter', () => {
+                pillar.style.filter = 'brightness(1.5)';
+                pillar.querySelector('.pillar-glow').style.boxShadow = '0 0 25px rgba(0, 228, 121, 1)';
+            });
+            pillar.addEventListener('mouseleave', () => {
+                pillar.style.filter = 'none';
+                pillar.querySelector('.pillar-glow').style.boxShadow = '0 0 15px rgba(0, 228, 121, 0.8)';
+            });
+        });
+    </script>
+</body></html>

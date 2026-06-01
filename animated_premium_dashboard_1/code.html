@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EcoSync Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#00e479",
+            "on-background": "#dee1f7",
+            "on-tertiary": "#68000b",
+            "secondary-fixed-dim": "#98cbff",
+            "on-error": "#690005",
+            "on-tertiary-container": "#c01c27",
+            "surface-container-high": "#25293a",
+            "primary-fixed-dim": "#00e479",
+            "secondary-fixed": "#cfe5ff",
+            "on-tertiary-fixed-variant": "#930014",
+            "primary": "#f1ffef",
+            "outline": "#849585",
+            "tertiary": "#fffaf9",
+            "inverse-surface": "#dee1f7",
+            "on-surface": "#dee1f7",
+            "on-secondary": "#003354",
+            "tertiary-container": "#ffd5d1",
+            "surface-bright": "#343949",
+            "secondary": "#98cbff",
+            "tertiary-fixed": "#ffdad7",
+            "on-surface-variant": "#b9cbb9",
+            "primary-fixed": "#60ff99",
+            "surface-container-low": "#161b2b",
+            "primary-container": "#00ff88",
+            "outline-variant": "#3b4b3d",
+            "tertiary-fixed-dim": "#ffb3ae",
+            "background": "#0e1322",
+            "surface-variant": "#2f3445",
+            "inverse-on-surface": "#2b3040",
+            "error": "#ffb4ab",
+            "surface-container": "#1a1f2f",
+            "on-secondary-fixed-variant": "#004a77",
+            "on-primary": "#003919",
+            "on-tertiary-fixed": "#410004",
+            "surface-dim": "#0e1322",
+            "on-secondary-container": "#003558",
+            "surface-container-highest": "#2f3445",
+            "on-primary-fixed-variant": "#005228",
+            "on-error-container": "#ffdad6",
+            "on-primary-container": "#007139",
+            "surface": "#0e1322",
+            "error-container": "#93000a",
+            "secondary-container": "#00a2fd",
+            "on-secondary-fixed": "#001d33",
+            "inverse-primary": "#006d37",
+            "surface-container-lowest": "#090e1c",
+            "on-primary-fixed": "#00210c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "container-padding-mobile": "20px",
+            "unit": "8px",
+            "container-padding-desktop": "40px",
+            "gutter": "24px",
+            "card-gap": "24px"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600"}],
+            "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+            "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "700"}],
+            "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+            "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "0.01em", "fontWeight": "500"}],
+            "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+            "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600"}],
+            "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #090e1c;
+      color: #dee1f7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: max(884px, 100dvh);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(25px);
+      border: 0.5px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+    }
+
+    /* Animation 1 & 2: Energy Ring Entrance and Breathing */
+    .energy-ring-entrance {
+      animation: entrance-scale-fade 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    @keyframes entrance-scale-fade {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .luminous-ring {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, transparent 55%, rgba(0, 228, 121, 0.1) 70%, rgba(0, 228, 121, 0.02) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 60px rgba(0, 228, 121, 0.15);
+      animation: breathe-glow 4s infinite ease-in-out;
+    }
+
+    @keyframes breathe-glow {
+      0%, 100% { box-shadow: 0 0 40px rgba(0, 228, 121, 0.1); }
+      50% { box-shadow: 0 0 80px rgba(0, 228, 121, 0.3); }
+    }
+
+    .glass-torus {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 12px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 
+        inset 0 0 20px rgba(0, 228, 121, 0.4),
+        0 0 30px rgba(0, 228, 121, 0.2);
+      backdrop-filter: blur(10px);
+      animation: pulse-glow 4s infinite ease-in-out, rotate-luminous 20s linear infinite;
+    }
+
+    @keyframes rotate-luminous {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+
+    /* Animation 3: Staggered Slide Up */
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: slide-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes slide-up {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stagger-delay-1 { animation-delay: 0.2s; }
+    .stagger-delay-2 { animation-delay: 0.3s; }
+    .stagger-delay-3 { animation-delay: 0.4s; }
+    .stagger-delay-4 { animation-delay: 0.5s; }
+    .stagger-delay-5 { animation-delay: 0.6s; }
+
+    .wave-container {
+      position: relative;
+      height: 40px;
+      width: 120px;
+      overflow: hidden;
+    }
+
+    .wave {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(152, 203, 255, 0.3), transparent);
+      animation: wave-move 3s infinite linear;
+    }
+
+    @keyframes wave-move {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0%); }
+    }
+
+    .glow-switch {
+      width: 32px;
+      height: 16px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.1);
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .glow-switch.active {
+      background: rgba(0, 228, 121, 0.2);
+      box-shadow: 0 0 10px rgba(0, 228, 121, 0.3);
+    }
+
+    .glow-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: white;
+      transition: transform 0.3s ease;
+    }
+
+    .glow-switch.active::after {
+      transform: translateX(16px);
+      background: #00e479;
+      box-shadow: 0 0 8px #00e479;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Animation 4: Button scale */
+    .btn-scale-hover {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+    .btn-scale-hover:active {
+      transform: scale(0.92);
+    }
+    .btn-scale-hover:hover {
+      transform: scale(1.05);
+    }
+
+    /* Animation 5: Nav transition */
+    .nav-item-transition {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+<header class="fixed top-0 w-full bg-surface/60 backdrop-blur-[30px] text-surface-tint border-b border-white/10 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] flex justify-between items-center px-container-padding-mobile md:px-container-padding-desktop h-16 z-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-surface-tint" data-icon="bubble_chart">bubble_chart</span>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">EcoSync</h1>
+</div>
+<div class="flex items-center gap-4">
+<nav class="hidden md:flex gap-8">
+<a class="text-surface-tint font-label-md transition-colors hover:bg-white/5 px-3 py-1 rounded-full" href="#">Dashboard</a>
+<a class="text-on-surface-variant font-label-md transition-colors hover:bg-white/5 px-3 py-1 rounded-full" href="#">Analytics</a>
+<a class="text-on-surface-variant font-label-md transition-colors hover:bg-white/5 px-3 py-1 rounded-full" href="#">Eco-Mode</a>
+</nav>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-white/20">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBQNpsEhr46k2DZmyVOGOMesS86pcxazPtsMnn2pVtqR-7sWn35Dowwu0sjCDEN33MJmU2vrGftE7c6JzcpXfXd6nb_uRYsh2KPcMbmT2K6spSiMvHmIPKXPeQHyLGf9XSL4Y2hApRKlicWG08Wr-UbB3jzzH2sbXXeUcI8uqPjS45J3-tYjHT3tIbHp_YZMUmQ0OUsZufWp-1-AnC8DvOG3d1gBH7kr7ohdWwmrivDwgPBdg5Dq9_z-gnCMnvF5fhdo46npWNSXo"/>
+</div>
+</div>
+</header>
+<main class="flex-1 pt-24 pb-32 px-container-padding-mobile md:px-container-padding-desktop max-w-7xl mx-auto w-full">
+<!-- Hero Section: Luminous Engine -->
+<section class="flex flex-col items-center justify-center py-12 mb-12 relative energy-ring-entrance">
+<div class="absolute -z-10 w-[500px] h-[500px] bg-surface-tint/5 blur-[120px] rounded-full top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+<div class="luminous-ring mb-8">
+<div class="glass-torus"></div>
+<div class="z-10 text-center">
+<span class="block font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-white mb-1">12.4</span>
+<span class="block font-label-sm text-label-sm text-surface-tint tracking-widest uppercase">kWh Today</span>
+</div>
+</div>
+<div class="flex flex-col items-center">
+<div class="flex items-center gap-4 mb-2">
+<span class="material-symbols-outlined text-secondary" data-icon="water_drop">water_drop</span>
+<span class="font-label-md text-label-md text-secondary-fixed-dim">Water Usage</span>
+</div>
+<div class="wave-container rounded-full glass-card border-secondary/20">
+<div class="wave"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="text-[10px] font-bold text-secondary">0.8 Gallons/min</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Middle Section: Active Appliances -->
+<section class="mb-12">
+<div class="flex justify-between items-center mb-6 stagger-item stagger-delay-1">
+<h2 class="font-headline-md text-headline-md text-on-surface">Active Appliances</h2>
+<button class="text-surface-tint font-label-md">View All</button>
+</div>
+<div class="flex gap-card-gap overflow-x-auto no-scrollbar pb-4 -mx-container-padding-mobile px-container-padding-mobile">
+<!-- HVAC Card -->
+<div class="glass-card min-w-[160px] p-6 rounded-2xl flex flex-col items-start gap-4 stagger-item stagger-delay-2 transition-transform hover:scale-105">
+<div class="p-3 rounded-xl bg-white/5">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="ac_unit">ac_unit</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface mb-1">HVAC</h3>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Cooling 72°F</p>
+</div>
+<div class="glow-switch active" onclick="this.classList.toggle('active')"></div>
+</div>
+<!-- EV Charger Card -->
+<div class="glass-card min-w-[160px] p-6 rounded-2xl flex flex-col items-start gap-4 stagger-item stagger-delay-3 transition-transform hover:scale-105">
+<div class="p-3 rounded-xl bg-white/5">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="ev_station">ev_station</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface mb-1">EV Charger</h3>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Charging 80%</p>
+</div>
+<div class="glow-switch active" onclick="this.classList.toggle('active')"></div>
+</div>
+<!-- Smart Lighting Card -->
+<div class="glass-card min-w-[160px] p-6 rounded-2xl flex flex-col items-start gap-4 stagger-item stagger-delay-4 transition-transform hover:scale-105">
+<div class="p-3 rounded-xl bg-white/5">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="light">light</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface mb-1">Kitchen Lights</h3>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Warm Glow</p>
+</div>
+<div class="glow-switch" onclick="this.classList.toggle('active')"></div>
+</div>
+<!-- Dishwasher Card -->
+<div class="glass-card min-w-[160px] p-6 rounded-2xl flex flex-col items-start gap-4 stagger-item stagger-delay-5 transition-transform hover:scale-105">
+<div class="p-3 rounded-xl bg-white/5">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="dishwasher">dishwasher</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface mb-1">Dishwasher</h3>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Standby</p>
+</div>
+<div class="glow-switch" onclick="this.classList.toggle('active')"></div>
+</div>
+</div>
+</section>
+<!-- Bottom Section: Premium Insights -->
+<section class="stagger-item stagger-delay-5">
+<div class="relative overflow-hidden p-8 rounded-[32px] glass-card group">
+<!-- Mesh Background -->
+<div class="absolute -top-1/2 -right-1/4 w-[300px] h-[300px] bg-error-container/20 blur-[60px] rounded-full transition-transform group-hover:scale-125 duration-700"></div>
+<div class="absolute -bottom-1/2 -left-1/4 w-[300px] h-[300px] bg-surface-tint/10 blur-[60px] rounded-full transition-transform group-hover:scale-125 duration-700"></div>
+<div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+<h2 class="font-headline-md text-headline-md-mobile md:text-headline-md text-on-surface">Peak Rate Warning</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
+              Energy costs in your region are currently <span class="text-error font-bold">40% higher</span> than average. We recommend shifting heavy appliance usage to after 9:00 PM for optimal savings.
+            </p>
+</div>
+<button class="btn-scale-hover relative overflow-hidden px-8 py-4 rounded-full bg-surface-tint text-on-primary font-label-md shadow-[0_0_20px_rgba(0,228,121,0.3)] hover:shadow-[0_0_30px_rgba(0,228,121,0.5)]">
+<span class="relative z-10">Optimize Now</span>
+<div class="absolute inset-0 bg-white/20 -translate-x-full hover:translate-x-full transition-transform duration-500 linear skew-x-12"></div>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md rounded-full bg-surface-container/40 backdrop-blur-[25px] border border-white/10 shadow-[0_0_20px_rgba(0,228,121,0.15)] flex justify-around items-center py-2 px-4 z-50">
+<a class="nav-item-transition flex items-center justify-center bg-surface-tint/20 text-surface-tint rounded-full p-3 shadow-[0_0_15px_rgba(0,228,121,0.3)] active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+</a>
+<a class="nav-item-transition flex items-center justify-center text-on-surface-variant/70 p-3 hover:text-surface-tint hover:bg-white/5 rounded-full active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+</a>
+<a class="nav-item-transition flex items-center justify-center text-on-surface-variant/70 p-3 hover:text-surface-tint hover:bg-white/5 rounded-full active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="eco">eco</span>
+</a>
+<a class="nav-item-transition flex items-center justify-center text-on-surface-variant/70 p-3 hover:text-surface-tint hover:bg-white/5 rounded-full active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</a>
+</nav>
+<!-- FAB -->
+<button class="fixed bottom-24 right-6 md:bottom-12 md:right-12 w-14 h-14 rounded-2xl bg-surface-tint text-on-primary flex items-center justify-center shadow-[0_8px_32px_rgba(0,228,121,0.4)] transition-all hover:scale-110 active:scale-90 z-40">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</button>
+<script>
+    // Parallax-ish interaction for the ring
+    const ring = document.querySelector('.glass-torus');
+    document.addEventListener('mousemove', (e) => {
+      const { clientX, clientY } = e;
+      const moveX = (clientX - window.innerWidth / 2) / 40;
+      const moveY = (clientY - window.innerHeight / 2) / 40;
+      ring.style.transform = `translate(${moveX}px, ${moveY}px)`;
+    });
+
+    // Interaction logic for switches
+    document.querySelectorAll('.glow-switch').forEach(sw => {
+      sw.addEventListener('click', function() {
+        this.classList.toggle('active');
+      });
+    });
+  </script>
+</body></html>
